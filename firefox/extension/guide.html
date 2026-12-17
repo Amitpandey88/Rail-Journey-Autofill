@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rail Journey Autofill Guide</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <header class="guide-header">
+    <div class="guide-frame wordmark">
+      <img src="icons/rail-48.png" width="32" height="32" alt="">
+      <span>Rail Journey Autofill</span>
+    </div>
+  </header>
+  <main class="guide-frame" id="top">
+    <div class="guide-intro">
+      <div>
+        <h1>Get ready to book.</h1>
+        <p>Set up a journey and a passenger group, then open the extension on IRCTC. <strong>Ready</strong> shows the actions available on the page you’re using.</p>
+        <nav class="guide-links" aria-label="On this page">
+          <a href="#setup">Setup</a><a href="#booking">Booking</a><a href="#payment">Payment</a><a href="#privacy">Privacy</a><a href="#help">Troubleshooting</a>
+        </nav>
+      </div>
+      <figure>
+        <img src="guide-ready.png" width="440" height="632" alt="Rail Journey Autofill’s Ready tab showing the Tatkal countdown, a sample route, profile pickers, and Autofill Now">
+        <figcaption>Ready on the IRCTC train search page, with sample profiles.</figcaption>
+      </figure>
+    </div>
+
+    <section id="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">Save your profiles</h2>
+      <ol>
+        <li>In <strong>Journeys</strong>, enter the stations and travel date. Save a five-digit train number and class to use <strong>Autofill Now</strong>. Open <strong>Booking preferences</strong> for boarding station, coach, insurance, GST, payment, and berth settings.</li>
+        <li>If you board on a later day than the train’s departure from its first station, set <strong>Train’s origin date</strong>. The countdown uses that date for the 10 AM AC or 11 AM non-AC Tatkal opening. <a href="https://contents.irctc.co.in/en/TatkalBooking.html" target="_blank" rel="noopener">IRCTC Tatkal guide</a></li>
+        <li>In <strong>Passengers</strong>, save a named group with each traveller’s name, age, and preferences. Rail Journey Autofill fills up to four passengers for Tatkal and Premium Tatkal.</li>
+        <li>In <strong>Ready</strong>, choose the journey and group. The shortcuts switch between your first three saved journeys.</li>
+      </ol>
+    </section>
+
+    <section id="booking" aria-labelledby="booking-title">
+      <h2 id="booking-title">Follow the booking step</h2>
+      <dl class="step-list">
+        <div><dt>Train search</dt><dd><strong>Autofill Now</strong> searches for the exact saved train, class, and date, and opens <strong>Book Now</strong> when it can verify confirmed availability. To check the form first, choose <strong>Fill search fields only</strong>. <strong>Fill and search trains</strong> opens the train list.</dd></div>
+        <div><dt>Train results</dt><dd><strong>Find my saved train</strong> highlights it. <strong>Continue booking for saved train</strong> starts the booking flow from the results.</dd></div>
+        <div><dt>Passenger details and review</dt><dd>An active booking fills your selected group and continues when all required choices are ready. Use <strong>Fill this IRCTC page</strong> to fill the passenger form separately. Check the route and passenger details, and complete any station confirmation, CAPTCHA, or OTP on IRCTC.</dd></div>
+      </dl>
+      <p>Open <strong>Custom booking time (IST)</strong> in Ready. Enter a date and a time with seconds, enable the wait, and choose <strong>Autofill Now</strong>. Search runs immediately. Keep the tab open while it waits to refresh the saved train class. Use <strong>Cancel timer</strong> to stop a scheduled refresh.</p>
+      <p>If IRCTC reports high load for class availability, the flow retries the same class after 1.5 seconds and once more after 2 seconds. It follows a longer wait shown by IRCTC. Train Results keeps its normal timing. The clock on the booking page shows IST.</p>
+      <p>With <strong>Fill and search trains</strong>, the checkbox under the actions makes an unencrypted passenger group fill once when its form opens in the current tab. An active booking can use its selected profiles in that tab for up to 10 minutes after it starts or after its scheduled time.</p>
+      <p>IRCTC prohibits automation and scripting on its site. Open <strong>Copy booking details by field</strong> to copy values individually for manual entry. <a href="https://contents.irctc.co.in/en/Terms%20and%20conditions.pdf#page=7" target="_blank" rel="noopener">IRCTC terms, page 7</a></p>
+    </section>
+
+    <section id="payment" aria-labelledby="payment-title">
+      <h2 id="payment-title">Review and pay</h2>
+      <p>Set your preference under <strong>Journeys → Booking preferences</strong>. On the IRCTC payment page, <strong>Select saved payment provider</strong> prepares the saved option for review.</p>
+      <p>For <strong>BHIM / UPI</strong>, the active flow can open Paytm checkout once the passenger form has the saved payment mode. You can also choose <strong>Open Paytm UPI checkout</strong> on the payment page. Verify the fare and approve the payment in your UPI app. For eWallet, verify the fare and confirm on IRCTC. Check IRCTC for your ticket confirmation.</p>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Manage privacy and autofill</h2>
+      <ul>
+        <li><strong>Fill forms as they open</strong> uses the selected profiles on supported IRCTC pages. It adds a Rail Journey Autofill button on the site and requires site access for both IRCTC domain variants in Firefox.</li>
+        <li><strong>Encrypt profiles</strong> protects stored details with your passphrase. Closing the popup locks those profiles. Save your passphrase somewhere safe.</li>
+        <li>With encrypted profiles, <strong>Enable in this tab</strong> lets autofill use the unlocked profiles in the current IRCTC tab for 10 minutes. A saved password used by automatic sign-in fill is applied once per authorization.</li>
+        <li>To fill sign-in yourself, open IRCTC’s login form, unlock your profiles, and select <strong>Fill IRCTC sign-in</strong>. Finish sign-in and verification on IRCTC.</li>
+      </ul>
+    </section>
+
+    <section id="help" aria-labelledby="help-title">
+      <h2 id="help-title">When an action is unavailable</h2>
+      <dl class="step-list">
+        <div><dt>Autofill Now is disabled</dt><dd>Save both stations, a travel date, a five-digit train number, and a class. Choose that journey and open IRCTC’s train search page.</dd></div>
+        <div><dt>The saved train or class could not be verified</dt><dd>Check the train number, date, and class in your journey. Use <strong>Find my saved train</strong> on the results page to check availability yourself.</dd></div>
+        <div><dt>A form needs review</dt><dd>Check the status message in <strong>Ready</strong>. Fill the listed fields on IRCTC or use <strong>Copy booking details by field</strong>.</dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

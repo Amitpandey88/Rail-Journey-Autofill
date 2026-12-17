@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rail Journey Autofill</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wordmark">
+      <img src="icons/rail-48.png" width="30" height="30" alt="">
+      <h1>Rail Journey Autofill</h1>
+    </div>
+    <div class="header-actions">
+      <button id="lock" hidden class="quiet" type="button">Lock</button>
+      <a class="quiet" href="guide.html" target="_blank" rel="noopener">Guide <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="unlock" class="sheet" hidden>
+      <h2>Unlock your profiles</h2>
+      <form id="unlock-form" class="fields">
+        <label>Passphrase<input id="unlock-secret" type="password" required autocomplete="off"></label>
+        <button class="primary">Unlock</button>
+      </form>
+    </section>
+
+    <div id="workspace" hidden>
+      <nav aria-label="Sections">
+        <button type="button" data-view="ready" aria-controls="ready" aria-pressed="true">Ready</button>
+        <button type="button" data-view="journeys" aria-controls="journeys" aria-pressed="false">Journeys</button>
+        <button type="button" data-view="groups" aria-controls="groups" aria-pressed="false">Passengers</button>
+        <button type="button" data-view="vault" aria-controls="vault" aria-pressed="false">Privacy</button>
+      </nav>
+
+      <section id="ready">
+        <div class="clock" aria-labelledby="clock-heading">
+          <div><h2 id="clock-heading">Tatkal opens</h2><p id="clock-label"></p></div>
+          <span id="clock-time"></span>
+        </div>
+        <div class="ticket">
+          <div class="ticket-head">
+            <h2>Your trip</h2>
+            <span class="page-label" id="page-label"></span>
+          </div>
+          <div id="trip-preview" class="trip-preview" hidden>
+            <div class="route">
+              <div><span>From</span><strong id="trip-from"></strong></div>
+              <span class="route-line" aria-hidden="true"></span>
+              <div><span>To</span><strong id="trip-to"></strong></div>
+            </div>
+            <p id="trip-meta" class="trip-meta"></p>
+          </div>
+          <div class="grid ticket-selects">
+            <label>Journey<select id="ready-journey"></select></label>
+            <label>Passenger group<select id="ready-party"></select></label>
+          </div>
+          <div id="quick-journeys" class="quick-journeys" aria-label="Quick journeys" role="group" hidden></div>
+        </div>
+        <details id="booking-timer" hidden>
+          <summary>Custom booking time (IST)</summary>
+          <div class="grid details-fields">
+            <label>Booking date<input id="booking-date" type="date"></label>
+            <label>Booking time<input id="booking-time" type="time" step="1"></label>
+            <label class="span checkbox"><input id="schedule-booking" type="checkbox"> Wait until this time to refresh availability</label>
+          </div>
+        </details>
+        <button id="cancel-booking" type="button" hidden>Cancel timer</button>
+        <div class="booking-actions">
+          <button id="start-booking" class="primary" type="button" aria-describedby="start-help" hidden>Autofill Now</button>
+          <p class="note" id="start-help" hidden></p>
+          <p class="note" id="site-help" hidden>Open an IRCTC booking page to use autofill.</p>
+          <div class="action-row">
+            <button id="open-train" type="button" hidden>Continue booking for saved train</button>
+            <button id="open-upi" class="primary" type="button" hidden>Open Paytm UPI checkout</button>
+            <button id="search" type="button">Fill and search trains</button>
+            <button id="fill-login" type="button" hidden>Fill Login</button>
+            <button id="fill" class="primary" type="button">Fill this IRCTC page</button>
+            <button id="payment" type="button" hidden>Select saved payment provider</button>
+          </div>
+          <label id="arm-control" class="checkbox" hidden>
+            <input id="arm-passengers" type="checkbox"> Fill passengers after Fill and search trains
+          </label>
+        </div>
+        <details id="copy-panel">
+          <summary>Copy booking details by field</summary>
+          <div id="copy-fields"></div>
+        </details>
+      </section>
+
+      <section id="journeys" hidden>
+        <h2 class="view-title">Journey profiles</h2>
+        <div class="toolbar">
+          <label>Saved journeys<select id="journey-picker"></select></label>
+          <button type="button" data-new="journey">New</button>
+        </div>
+        <form id="journey-form" class="fields sheet">
+          <label>Profile name<input name="title" maxlength="60" required placeholder="Trip to Delhi"></label>
+          <div class="grid">
+            <label>From station<input name="from" maxlength="80" placeholder="Mumbai Central or MMCT"></label>
+            <label>To station<input name="to" maxlength="80" placeholder="New Delhi or NDLS"></label>
+            <label>Travel date<input name="date" type="date"></label>
+            <label>Train number<input name="train" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="12951"></label>
+            <label>Class<select name="travelClass"></select></label>
+            <label>Quota<select name="quota"></select></label>
+          </div>
+          <details>
+            <summary>Booking preferences</summary>
+            <div class="grid details-fields">
+              <label>Train’s origin date<input name="originDate" type="date" aria-describedby="origin-help"></label>
+              <label>Boarding station<input name="boarding" maxlength="80"></label>
+              <p class="span note" id="origin-help">Set the origin date if the train starts on a different day from your travel date.</p>
+              <label>Preferred coach<input name="coach" maxlength="8"></label>
+              <label>Mobile number<input name="mobile" type="tel" inputmode="tel" maxlength="15"></label>
+              <label>Travel insurance<select name="insurance"><option value="">Choose on IRCTC</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+              <label>Payment preference<select name="payment"><option value="">Choose on IRCTC</option><option value="upi">BHIM / UPI</option><option value="card">Cards / net banking</option><option value="wallet">IRCTC eWallet</option></select></label>
+              <label>GSTIN<input name="gst" maxlength="15" class="upper"></label>
+              <label>GST business name<input name="gstName" maxlength="100"></label>
+              <label class="span">GST business address<input name="gstAddress" maxlength="200"></label>
+              <label class="span checkbox"><input type="checkbox" name="confirmed"> Book only if confirmed berths are available</label>
+              <label class="span checkbox"><input type="checkbox" name="autoUpgrade"> Consider for automatic class upgrade</label>
+            </div>
+          </details>
+          <div class="buttons"><button class="primary">Save journey</button><button id="delete-journey" class="danger" type="button" hidden>Delete</button></div>
+        </form>
+      </section>
+
+      <section id="groups" hidden>
+        <h2 class="view-title">Passenger groups</h2>
+        <div class="toolbar">
+          <label>Saved groups<select id="party-picker"></select></label>
+          <button type="button" data-new="party">New</button>
+        </div>
+        <form id="party-form" class="fields sheet">
+          <label>Group name<input name="title" maxlength="60" required placeholder="Family"></label>
+          <div id="passengers"></div>
+          <button id="add-passenger" type="button">Add passenger</button>
+          <div class="buttons"><button class="primary">Save group</button><button id="delete-party" class="danger" type="button" hidden>Delete</button></div>
+        </form>
+      </section>
+
+      <section id="vault" hidden>
+        <h2 class="view-title">Privacy &amp; autofill</h2>
+        <div class="sheet fields">
+          <h3>Autofill on IRCTC</h3>
+          <label class="checkbox"><input id="auto-fill" type="checkbox"> Fill forms as they open</label>
+          <p class="note">A Rail Journey Autofill button appears on IRCTC when this is on.</p>
+          <div id="tab-access" class="fields" hidden>
+            <p class="note">Use your unlocked profiles and saved sign-in in the current IRCTC tab for 10 minutes.</p>
+            <button id="enable-tab" type="button">Enable in this tab</button>
+          </div>
+        </div>
+        <div class="sheet fields">
+          <h3>Profile storage</h3>
+          <p class="note">Profiles are stored in this browser. Turn on encryption to lock profiles whenever the popup closes.</p>
+          <form id="vault-form" class="fields">
+            <label>New passphrase<input name="secret" type="password" minlength="12" required autocomplete="new-password"></label>
+            <label>Confirm passphrase<input name="confirmSecret" type="password" minlength="12" required autocomplete="new-password"></label>
+            <p class="note">Use at least 12 characters. Keep a copy somewhere safe. There is no passphrase recovery.</p>
+            <button class="primary">Encrypt profiles</button>
+          </form>
+          <form id="login-form" class="fields" hidden>
+            <p class="note">Encryption is on. You can save a login and fill it on the IRCTC sign-in form.</p>
+            <label>IRCTC username<input name="username" maxlength="100" autocomplete="off"></label>
+            <label>IRCTC password<input name="password" maxlength="200" type="password" autocomplete="off" placeholder="Enter only to change the saved password"></label>
+            <label class="checkbox"><input id="show-password" type="checkbox"> Show the password I’m entering</label>
+            <div class="buttons"><button class="primary">Save login</button><button type="button" id="clear-login" class="danger">Clear login</button></div>
+          </form>
+        </div>
+      </section>
+    </div>
+    <p id="status" role="status" aria-live="polite" hidden></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Rail Journey Autofill",
+  "version": "1.5.1",
+  "description": "Save railway booking profiles locally and prepare Tatkal forms.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.irctc.co.in/*",
+    "https://irctc.co.in/*"
+  ],
+  "background": {
+    "scripts": [
+      "booking.mjs"
+    ],
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.irctc.co.in/nget/*",
+        "https://irctc.co.in/nget/*"
+      ],
+      "js": [
+        "page-tools.js",
+        "watch.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Rail Journey Autofill",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/rail-16.png",
+      "32": "icons/rail-32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/rail-16.png",
+    "32": "icons/rail-32.png",
+    "48": "icons/rail-48.png",
+    "128": "icons/rail-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "rail-journey-autofill@railjourney.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "personallyIdentifyingInfo",
+          "authenticationInfo"
+        ]
+      }
+    }
+  }
+}
